@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飞行检查预告生成器 - Audit Preview Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1890ff;
+            --primary-hover: #40a9ff;
+            --success-color: #52c41a;
+            --warning-color: #faad14;
+            --danger-color: #ff4d4f;
+            --text-color: #333;
+            --text-secondary: #666;
+            --border-color: #e8e8e8;
+            --bg-color: #f5f5f5;
+            --card-bg: #ffffff;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #141414;
+            --card-bg: #1f1f1f;
+            --text-color: #bfbfbf;
+            --text-secondary: #8c8c8c;
+            --border-color: #3a3a3a;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-color);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .brand-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            color: var(--text-color);
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--border-color);
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* 页面标题 */
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--text-color);
+        }
+
+        /* 卡片组件 */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        /* 表单样式 */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: 4px;
+        }
+
+        .form-label.required::after {
+            content: '*';
+            color: var(--danger-color);
+            margin-left: 2px;
+        }
+
+        .form-input {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-input.error {
+            border-color: var(--danger-color);
+        }
+
+        .form-error {
+            font-size: 12px;
+            color: var(--danger-color);
+            margin-top: 2px;
+        }
+
+        /* 科室列表 */
+        .department-list {
+            margin-top: 12px;
+            background-color: var(--bg-color);
+            border-radius: 4px;
+            padding: 12px;
+        }
+
+        .department-item {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .dept-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .dept-title {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .dept-remove {
+            color: var(--danger-color);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* 按钮 */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-danger {
+            background-color: var(--border-color);
+            color: var(--danger-color);
+        }
+
+        .btn-danger:hover {
+            background-color: #ffcccc;
+        }
+
+        .btnsuccess {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btnsuccess:hover {
+            background-color: #73d13d;
+        }
+
+        .btn-secondary {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-color);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-icon {
+            margin-right: 4px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* 加载状态 */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-left: 8px;
+            color: var(--primary-color);
+        }
+
+        /* 提示消息 */
+        .message {
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .message.success {
+            background-color: #f6ffed;
+            border: 1px solid #b7eb8f;
+            color: #52c41a;
+            display: block;
+        }
+
+        .message.error {
+            background-color: #fff2f0;
+            border: 1px solid #ffccc7;
+            color: var(--danger-color);
+            display: block;
+        }
+
+        /* 结果展示区 */
+        #result-section {
+            display: none;
+        }
+
+        .result-header {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .result-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card.pass-rate {
+            background: linear-gradient(135deg, var(--primary-color), #096dd9);
+            color: white;
+        }
+
+        .result-card .card-title {
+            color: white;
+        }
+
+        .pass-percentage {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 16px 0;
+        }
+
+        .confidence-interval {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: white;
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+
+        /* 评分标签 */
+        .score-label {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .score-excellent {
+            background-color: #d9f7be;
+            color: #237804;
+        }
+
+        .score-good {
+            background-color: #bae6ff;
+            color: #0050b3;
+        }
+
+        .score-average {
+            background-color: #ffe58f;
+            color: #ad6800;
+        }
+
+        .score-poor {
+            background-color: #ffadd6;
+            color: #c41d7f;
+        }
+
+        /* 风险列表 */
+        .risk-item {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            background-color: var(--bg-color);
+            border-radius: 4px;
+            margin-bottom: 12px;
+            border-left: 4px solid;
+        }
+
+        .risk-item.high {
+            border-left-color: var(--danger-color);
+        }
+
+        .risk-item.medium {
+            border-left-color: var(--warning-color);
+        }
+
+        .risk-item.low {
+            border-left-color: #bfbfbf;
+        }
+
+        .risk-level {
+            font-weight: 600;
+            min-width: 80px;
+        }
+
+        .risk-high { color: var(--danger-color); }
+        .risk-medium { color: var(--warning-color); }
+        .risk-low { color: #6b6b6b; }
+
+        /* 材料清单 */
+        .material-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background-color: var(--bg-color);
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .material-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .material-info {
+            flex: 1;
+        }
+
+        .material-title {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .material-status {
+            font-size: 12px;
+        }
+
+        .status-ready { color: var(--success-color); }
+        .status-pending { color: var(--warning-color); }
+
+        /* 统计信息 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 16px;
+            background-color: var(--bg-color);
+            border-radius: 4px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* 折叠组件 */
+        .collapse {
+            margin-bottom: 16px;
+        }
+
+        .collapse-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background-color: var(--bg-color);
+            border-radius: 4px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .collapse-content {
+            display: none;
+            padding: 16px;
+        }
+
+        .collapse-content.show {
+            display: block;
+        }
+
+        .collapse-icon {
+            transition: transform 0.3s;
+        }
+
+        .collapse-content.show + .collapse-header .collapse-icon {
+            transform: rotate(180deg);
+        }
+
+        /* 响应式优化 */
+        @media (max-width: 1024px) {
+            .container { padding: 16px; }
+            .card { padding: 16px; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 0 16px; }
+            .container { padding: 12px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .result-header { grid-template-columns: 1fr; }
+            .result-stats { flex-direction: column; }
+            .result-stat { flex: 1 1 auto; margin-bottom: 12px; }
+            .btn-group { flex-direction: column; }
+            .btn-group .btn { width: 100%; }
+            .card { padding: 16px; }
+            .page-title { font-size: 20px; }
+            .card-title { font-size: 16px; }
+            .pass-rate-display { font-size: 32px; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 8px; }
+            .card { padding: 12px; }
+            .pass-rate-display { font-size: 28px; }
+            .result-stat-value { font-size: 18px; }
+            .result-stat-label { font-size: 12px; }
+            .form-input { padding: 8px 10px; font-size: 13px; }
+            .btn { padding: 8px 16px; font-size: 13px; }
+            .btn-group { gap: 8px; }
+        }
+
+        /* 打印优化 */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .no-print { display: none !important; }
+
+            .print-header {
+                text-align: center;
+                margin-bottom: 30px;
+                padding-bottom: 15px;
+                border-bottom: 2px solid #333;
+            }
+
+            .print-section {
+                page-break-inside: avoid;
+                margin: 20px 0;
+                padding: 15px;
+                background: #f9f9f9;
+                border: 1px solid #ddd;
+            }
+
+            .print-section h2 {
+                margin-top: 0;
+                padding-bottom: 8px;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .print-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 10px 0;
+            }
+
+            .print-table th,
+            .print-table td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+
+            .print-table th {
+                background: #f5f5f5;
+                font-weight: bold;
+            }
+        }
+
+        /* 加载中遮罩 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .loading-spinner {
+            text-align: center;
+        }
+
+        .spinner-circle {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="logo">AP</div>
+            <span class="brand-text">飞行检查预告生成器</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle">
+            <span id="themeIcon">🌙</span> <span id="themeText">深色</span>
+        </button>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <h1 class="page-title">医院评审检查预告</h1>
+
+        <!-- 错误/成功消息 -->
+        <div id="messageContainer" class="message"></div>
+
+        <!-- 输入表单区 -->
+        <div id="form-section">
+            <!-- 医院基本信息 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">医院基本信息</span>
+                </div>
+                <form id="hospitalForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">医院名称</label>
+                            <input type="text" class="form-input" id="hospitalName" placeholder="请输入医院全称">
+                            <div class="form-error" id="error-hospitalName"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">医院等级</label>
+                            <select class="form-input" id="hospitalLevel">
+                                <option value="">请选择</option>
+                                <option value="三级">三级</option>
+                                <option value="二级甲等">二级甲等</option>
+                                <option value="二级乙等">二级乙等</option>
+                            </select>
+                            <div class="form-error" id="error-hospitalLevel"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">医院类别</label>
+                            <select class="form-input" id="hospitalCategory">
+                                <option value="综合医院">综合医院</option>
+                                <option value="专科医院">专科医院</option>
+                                <option value="中医院">中医院</option>
+                                <option value="中西医结合医院">中西医结合医院</option>
+                                <option value="民族医院">民族医院</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">床位数</label>
+                            <input type="number" class="form-input" id="bedCount" placeholder="请输入床位数" min="1">
+                            <div class="form-error" id="error-bedCount"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">员工总数</label>
+                            <input type="number" class="form-input" id="staffCount" placeholder="请输入员工总数" min="1">
+                            <div class="form-error" id="error-staffCount"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">建立年份</label>
+                            <input type="number" class="form-input" id="establishYear" placeholder="例如：2010" min="1900" max="2026">
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">医院地址</label>
+                            <input type="text" class="form-input" id="hospitalAddress" placeholder="请输入医院详细地址">
+                        </div>
+                    </div>
+
+                    <!-- 近三年数据 -->
+                    <div class="collapse">
+                        <div class="collapse-header">
+                            <span class="card-title">近三年业务数据</span>
+                            <span class="collapse-icon">▼</span>
+                        </div>
+                        <div class="collapse-content show">
+                            <div class="form-grid" id="annualDataContainer">
+                                <div class="form-group">
+                                    <label class="form-label">年份</label>
+                                    <input type="number" class="form-input annual-year" value="2025" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">门诊量(人次)</label>
+                                    <input type="number" class="form-input annual-outpatients" placeholder="800000">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">住院量(人次)</label>
+                                    <input type="number" class="form-input annual-inpatients" placeholder="50000">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">手术量(台次)</label>
+                                    <input type="number" class="form-input annual-surgeries" placeholder="15000">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">平均住院日(天)</label>
+                                    <input type="number" class="form-input annual-stay" step="0.1" placeholder="8.5">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">床位使用率(%)</label>
+                                    <input type="number" class="form-input annual-utilization" step="0.01" placeholder="0.85">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">药占比(%)</label>
+                                    <input type="number" class="form-input annual-drug" step="0.01" placeholder="0.30">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">次均费用(元)</label>
+                                    <input type="number" class="form-input annual-cost" placeholder="15000">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 科室设置 -->
+                    <div class="collapse">
+                        <div class="collapse-header">
+                            <span class="card-title">科室设置</span>
+                            <span class="collapse-icon">▼</span>
+                        </div>
+                        <div class="collapse-content" id="departmentsContent">
+                            <div class="form-grid" id="departmentList">
+                                <div class="department-item">
+                                    <div class="form-group">
+                                        <label class="form-label">科室ID</label>
+                                        <input type="text" class="form-input dept-id" value="DEPT001">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label required">科室名称</label>
+                                        <input type="text" class="form-input dept-name" placeholder="例如：内科">
+                                        <div class="form-error"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label required">类型</label>
+                                        <select class="form-input dept-type">
+                                            <option value="临床">临床</option>
+                                            <option value="医技">医技</option>
+                                            <option value="护理">护理</option>
+                                            <option value="辅助">辅助</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">床位数</label>
+                                        <input type="number" class="form-input dept-beds" placeholder="500" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">人员数</label>
+                                        <input type="number" class="form-input dept-staff" placeholder="300" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">高级职称</label>
+                                        <input type="number" class="form-input dept-senior" placeholder="50" min="0">
+                                    </div>
+                                    <div class="dept-header">
+                                        <span class="dept-title">科室 #1</span>
+                                        <span class="dept-remove" onclick="removeDepartment(this)">×</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btnsuccess" onclick="addDepartment()">
+                                + 添加科室
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary" id="generateBtn">
+                            <span class="btn-loading" style="display: none;"><div class="loading"></div><span class="loading-text">正在分析...</span></span>
+                            <span class="btn-text">生成检查预告</span>
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="resetForm()">重置表单</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 结果展示区 -->
+        <div id="result-section">
+            <!-- 评估概览 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">评估概览</span>
+                </div>
+                <div class="result-header">
+                    <div class="result-card pass-rate">
+                        <div class="card-title">预测通过率</div>
+                        <div class="pass-percentage" id="passRateDisplay">0%</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="passRateBar" style="width: 0%"></div>
+                        </div>
+                        <div class="confidence-interval" id="confidenceInterval">信心区间: 未计算</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="card-title">评估结果</div>
+                        <div class="score-label" id="passScoreLabel">等待计算</div>
+                        <div class="stats-grid" id="previewStats">
+                            <div class="stat-item">
+                                <div class="stat-value" id="highPriorityCount">0</div>
+                                <div class="stat-label">重点条款</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="riskCount">0</div>
+                                <div class="stat-label">风险预警</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="recommendationCount">0</div>
+                                <div class="stat-label">改进建议</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-card">
+                        <div class="card-title">医院概况</div>
+                        <div style="margin-top: 16px">
+                            <div style="margin-bottom: 8px"><strong>医院名称：</strong><span id="resultHospitalName">-</span></div>
+                            <div style="margin-bottom: 8px"><strong>医院等级：</strong><span id="resultHospitalLevel">-</span></div>
+                            <div style="margin-bottom: 8px"><strong>床位数：</strong><span id="resultBedCount">-</span></div>
+                            <div><strong>员工数：</strong><span id="resultStaffCount">-</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 风险预警 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">风险预警</span>
+                    <span class="score-label" id="riskLevelLabel">风险等级：-</span>
+                </div>
+                <div id="riskList">
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">无风险预警</p>
+                </div>
+            </div>
+
+            <!-- 评审重点 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">评审重点条款</span>
+                </div>
+                <div id="highPriorityList">
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">无重点条款</p>
+                </div>
+            </div>
+
+            <!-- 材料准备清单 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">材料准备清单</span>
+                </div>
+                <div id="materialList">
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">加载中...</p>
+                </div>
+            </div>
+
+            <!-- 改进建议 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">改进建议</span>
+                </div>
+                <div id="recommendationsList">
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">暂无建议</p>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="generateNew()">生成新的预告</button>
+                <button type="button" class="btn btn-secondary" onclick="exportToPDF()">
+                    <span class="btn-icon">📄</span> 导出 PDF
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="exportToWord()">
+                    <span class="btn-icon">📝</span> 导出 Word
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载遮罩 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner-circle"></div>
+            <div style="color: white; font-size: 16px;">正在生成检查预告...</div>
+        </div>
+    </div>
+
+    <script>
+        // 全局状态
+        let currentPreview = null;
+
+        // 主题切换
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        // 从 localStorage 读取主题
+        let currentTheme = localStorage.getItem('theme') || 'light';
+        document.body.setAttribute('data-theme', currentTheme);
+        updateThemeDisplay();
+
+        themeToggle.addEventListener('click', () => {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('theme', currentTheme);
+            updateThemeDisplay();
+        });
+
+        function updateThemeDisplay() {
+            if (currentTheme === 'dark') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = '浅色';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = '深色';
+            }
+        }
+
+        // 表单验证
+        function validateForm() {
+            let isValid = true;
+
+            // 清除错误
+            document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+            document.querySelectorAll('.form-input.error').forEach(el => el.classList.remove('error'));
+
+            // 验证必填字段
+            const hospitalName = document.getElementById('hospitalName');
+            if (!hospitalName.value.trim()) {
+                showError('error-hospitalName', '请输入医院名称');
+                hospitalName.classList.add('error');
+                isValid = false;
+            }
+
+            const hospitalLevel = document.getElementById('hospitalLevel');
+            if (!hospitalLevel.value) {
+                showError('error-hospitalLevel', '请选择医院等级');
+                hospitalLevel.classList.add('error');
+                isValid = false;
+            }
+
+            const bedCount = document.getElementById('bedCount');
+            if (!bedCount.value || parseInt(bedCount.value) <= 0) {
+                showError('error-bedCount', '请输入有效的床位数');
+                bedCount.classList.add('error');
+                isValid = false;
+            }
+
+            const staffCount = document.getElementById('staffCount');
+            if (!staffCount.value || parseInt(staffCount.value) <= 0) {
+                showError('error-staffCount', '请输入有效的员工数');
+                staffCount.classList.add('error');
+                isValid = false;
+            }
+
+            // 验证科室
+            const departmentInputs = document.querySelectorAll('.dept-name');
+            let hasValidDepartment = false;
+            departmentInputs.forEach(input => {
+                if (input.value.trim()) {
+                    hasValidDepartment = true;
+                } else {
+                    showError(input.nextElementSibling, '请输入科室名称');
+                    input.classList.add('error');
+                    isValid = false;
+                }
+            });
+
+            return isValid;
+        }
+
+        function showError(elementId, message) {
+            const el = document.getElementById(elementId);
+            if (el) {
+                el.textContent = message;
+            }
+        }
+
+        // 科室管理
+        window.addDepartment = function() {
+            const list = document.getElementById('departmentList');
+            const deptCount = list.children.length;
+
+            const dept = document.createElement('div');
+            dept.className = 'department-item';
+            dept.innerHTML = `
+                <div class="form-group">
+                    <label class="form-label">科室ID</label>
+                    <input type="text" class="form-input dept-id" value="DEPT${String(deptCount + 1).padStart(3, '0')}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label required">科室名称</label>
+                    <input type="text" class="form-input dept-name" placeholder="例如：外科">
+                    <div class="form-error"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label required">类型</label>
+                    <select class="form-input dept-type">
+                        <option value="临床">临床</option>
+                        <option value="医技">医医技</option>
+                        <option value="护理">护理</option>
+                        <option value="辅助">辅助</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">床位数</label>
+                    <input type="number" class="form-input dept-beds" placeholder="400" min="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">人员数</label>
+                    <input type="number" class="form-input dept-staff" placeholder="280" min="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">高级职称</label>
+                    <input type="number" class="form-input dept-senior" placeholder="45" min="0">
+                </div>
+                <div class="dept-header">
+                    <span class="dept-title">科室 #${deptCount + 1}</span>
+                    <span class="dept-remove" onclick="removeDepartment(this)">×</span>
+                </div>
+            `;
+
+            list.appendChild(dept);
+        };
+
+        window.removeDepartment = function(btn) {
+            const item = btn.closest('.department-item');
+            if (item) {
+                item.remove();
+            }
+        };
+
+        // 生成预告
+        document.getElementById('generateBtn').addEventListener('click', async () => {
+            if (!validateForm()) {
+                showMessage('表单存在错误，请检查后重新提交', 'error');
+                return;
+            }
+
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const generateBtn = document.getElementById('generateBtn');
+            const btnText = generateBtn.querySelector('.btn-text');
+            const btnLoading = generateBtn.querySelector('.btn-loading');
+
+            loadingOverlay.style.display = 'flex';
+            generateBtn.disabled = true;
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline-flex';
+
+            try {
+                const hospitalData = buildHospitalData();
+                const response = await fetch('http://localhost:3000/api/preview', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(hospitalData)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API 错误: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                if (result.success) {
+                    currentPreview = result.data;
+                    showResults(result.data);
+                    showMessage('检查预告生成成功！', 'success');
+                } else {
+                    throw new Error(result.error || '生成失败');
+                }
+
+            } catch (error) {
+                showMessage(`生成失败: ${error.message}`, 'error');
+                console.error('生成失败:', error);
+            } finally {
+                loadingOverlay.style.display = 'none';
+                generateBtn.disabled = false;
+                btnText.style.display = 'inline';
+                btnLoading.style.display = 'none';
+            }
+        });
+
+        // 构建医院数据
+        function buildHospitalData() {
+            const departments = [];
+            document.querySelectorAll('.department-item').forEach(deptEl => {
+                const dept = {
+                    dept_id: deptEl.querySelector('.dept-id').value,
+                    dept_name: deptEl.querySelector('.dept-name').value,
+                    dept_type: deptEl.querySelector('.dept-type').value,
+                    bed_count: parseInt(deptEl.querySelector('.dept-beds').value) || 0,
+                    staff_count: parseInt(deptEl.querySelector('.dept-staff').value) || 0,
+                    senior_staff_count: parseInt(deptEl.querySelector('.dept-senior').value) || 0
+                };
+                if (dept.dept_name) departments.push(dept);
+            });
+
+            const annual_data = [];
+            const annualYears = document.querySelectorAll('.annual-year');
+            annualYears.forEach((yearEl, index) => {
+                const year = yearEl.value;
+                if (year) {
+                    annual_data.push({
+                        year: parseInt(year),
+                        outpatients: parseInt(annualYears[index + 1]?.value) || 0,
+                        inpatients: parseInt(annualYears[index + 2]?.value) || 0,
+                        surgeries: parseInt(annualYears[index + 3]?.value) || 0,
+                        average_stay: parseFloat(annualYears[index + 4]?.value) || 0,
+                        bed_utilization: parseFloat(annualYears[index + 5]?.value) || 0,
+                        drug_ratio: parseFloat(annualYears[index + 6]?.value) || 0,
+                        avg_cost: parseInt(annualYears[index + 7]?.value) || 0
+                    });
+                }
+            });
+
+            return {
+                hospitalInfo: {
+                    hospital_name: document.getElementById('hospitalName').value.trim(),
+                    hospital_level: document.getElementById('hospitalLevel').value,
+                    hospital_category: document.getElementById('hospitalCategory').value,
+                    established_date: document.getElementById('establishYear').value ? `${document.getElementById('establishYear').value}-01-01` : '2010-01-01',
+                    address: document.getElementById('hospitalAddress').value.trim(),
+                    bed_count: parseInt(document.getElementById('bedCount').value),
+                    staff_count: parseInt(document.getElementById('staffCount').value),
+                    departments: departments,
+                    annual_data: annual_data.length > 0 ? annual_data : undefined
+                }
+            };
+        }
+
+        // 显示结果
+        function showResults(data) {
+            // 隐藏表单，显示结果
+            document.getElementById('form-section').style.display = 'none';
+            document.getElementById('result-section').style.display = 'block';
+
+            // 通过率
+            document.getElementById('passRateDisplay').textContent = `${data.pass_probability}%`;
+            document.getElementById('passRateBar').style.width = `${data.pass_probability}%`;
+
+            // 信心区间
+            document.getElementById('confidenceInterval').textContent =
+                `信心区间: ${data.confidence_interval?.min || 0}% - ${data.confidence_interval?.max || 100}%`;
+
+            // 评估等级
+            const scoreLabel = document.getElementById('passScoreLabel');
+            const passRate = data.pass_probability;
+            if (passRate >= 90) {
+                scoreLabel.textContent = '评估：优秀 - 基本达标';
+                scoreLabel.className = 'score-label score-excellent';
+            } else if (passRate >= 75) {
+                scoreLabel.textContent = '评估：良好 - 可以达标';
+                scoreLabel.className = 'score-label score-good';
+            } else if (passRate >= 60) {
+                scoreLabel.textContent = '评估：一般 - 需要改进';
+                scoreLabel.className = 'score-label score-average';
+            } else {
+                scoreLabel.textContent = '评估：待提高 - 风险较高';
+                scoreLabel.className = 'score-label score-poor';
+            }
+
+            // 基本信息
+            document.getElementById('resultHospitalName').textContent = data.hospital_name;
+            document.getElementById('resultHospitalLevel').textContent = data.hospital_level;
+            document.getElementById('resultBedCount').textContent = document.getElementById('bedCount').value;
+            document.getElementById('resultStaffCount').textContent = document.getElementById('staffCount').value;
+
+            // 统计信息
+            document.getElementById('highPriorityCount').textContent = data.high_priority_clauses?.length || 0;
+            document.getElementById('riskCount').textContent = data.risk_alerts?.risk_count || 0;
+            document.getElementById('recommendationCount').textContent = data.recommendations?.length || 0;
+
+            // 风险等级标签
+            const riskLevelLabel = document.getElementById('riskLevelLabel');
+            const riskLevel = data.risk_alerts?.risk_level || 'low';
+            const riskColors = {
+                high: '#ff4d4f',
+                medium: '#faad14',
+                low: '#52c41a'
+            };
+            const riskNames = { high: '高风险', medium: '中风险', low: '低风险' };
+            riskLevelLabel.textContent = `风险等级：${riskNames[riskLevel] || '低风险'}`;
+            riskLevelLabel.style.backgroundColor = riskColors[riskLevel];
+            riskLevelLabel.style.color = '#fff';
+
+            // 渲染风险列表
+            renderRiskList(data);
+
+            // 渲染重点条款
+            renderHighPriorityList(data);
+
+            // 渲染材料清单
+            renderMaterialList(data);
+
+            // 渲染建议
+            renderRecommendations(data);
+        }
+
+        function renderRiskList(data) {
+            const container = document.getElementById('riskList');
+            const riskAlerts = data.risk_alerts;
+
+            if (!riskAlerts || riskAlerts.high_risk_items?.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: 20px;">无风险预警</p>';
+                return;
+            }
+
+            let html = '<div style="margin-bottom: 16px">';
+            riskAlerts.high_risk_items.forEach((item, index) => {
+                html += `
+                    <div class="risk-item ${item.risk_level || 'low'}">
+                        <div style="font-weight: 600; min-width: 80px; color: var(--${item.risk_level === 'high' ? 'danger' : item.risk_level === 'medium' ? 'warning' : 'text-secondary'})">
+                            ${item.risk_level === 'high' ? '🔴' : item.risk_level === 'medium' ? '🟡' : '⚪'} ${item.risk_level === 'high' ? '高风险' : item.risk_level === 'medium' ? '中风险' : '低风险'}
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="margin-bottom: 8px; font-weight: 500;">${escapeHtml(item.description)}</div>
+                            ${item.affected_clauses?.length ? `<div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px;">涉及条款: ${item.affected_clauses.join(', ')}</div>` : ''}
+                            ${item.suggestions?.length ? `<div style="font-size: 12px; color: var(--text-secondary);">建议: ${item.suggestions.join(', ')}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function renderHighPriorityList(data) {
+            const container = document.getElementById('highPriorityList');
+            const clauses = data.high_priority_clauses;
+
+            if (!clauses || clauses.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: 20px;">无重点条款</p>';
+                return;
+            }
+
+            let html = '';
+            clauses.forEach((clause, index) => {
+                const priorityColors = { high: '#ff4d4f', medium: '#faad14', low: '#52c41a' };
+                html += `
+                    <div style="padding: 16px; background: var(--bg-color); border-radius: 4px; margin-bottom: 12px; border-left: 4px solid ${priorityColors[clause.priority] || '#52c41a'}">
+                        <div style="margin-bottom: 8px;">
+                            <span style="font-weight: 600; margin-right: 12px;">${clause.clause_id}</span>
+                            <span style="color: var(--text-secondary); font-size: 12px;">
+                                ${clause.priority === 'high' ? '🔴 高优先级' : clause.priority === 'medium' ? '🟡 中优先级' : '🟢 低优先级'}
+                            </span>
+                        </div>
+                        <div style="font-weight: 500; margin-bottom: 8px; color: var(--text-color);">${escapeHtml(clause.clause_title)}</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">${escapeHtml(clause.reason)}</div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderMaterialList(data) {
+            const container = document.getElementById('materialList');
+
+            // 模拟材料列表
+            const materials = [
+                { name: '医院年度工作报告', status: 'pending' },
+                { name: '质量管理体系文件', status: 'pending' },
+                { name: '医疗质量安全核心制度', status: 'pending' },
+                { name: '十八项医疗质量安全核心制度', status: 'pending' },
+                { name: '医院章程', status: 'pending' },
+                { name: '科室设置及人员配备文件', status: 'pending' },
+                { name: '近三年统计数据汇编', status: 'pending' },
+                { name: '评审标准科室分解手册', status: 'pending' }
+            ];
+
+            let html = '';
+            materials.forEach((material, index) => {
+                html += `
+                    <div class="material-item">
+                        <input type="checkbox" class="material-checkbox" onclick="toggleMaterial(this)">
+                        <div class="material-info">
+                            <div class="material-title">${material.name}</div>
+                            <div class="material-status ${material.status === 'ready' ? 'status-ready' : 'status-pending'}">
+                                ${material.status === 'ready' ? '✅ ' : '⏳ '}<span class="status-text">${material.status === 'ready' ? '已准备' : '待准备'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        window.toggleMaterial = function(checkbox) {
+            const statusText = checkbox.nextElementSibling.querySelector('.status-text');
+            const statusDiv =checkbox.nextElementSibling.querySelector('.material-status');
+            if (checkbox.checked) {
+                statusText.textContent = '已准备';
+                statusDiv.className = 'material-status status-ready';
+            } else {
+                statusText.textContent = '待准备';
+                statusDiv.className = 'material-status status-pending';
+            }
+        };
+
+        function renderRecommendations(data) {
+            const container = document.getElementById('recommendationsList');
+
+            if (!data.recommendations || data.recommendations.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: 20px;">暂无建议</p>';
+                return;
+            }
+
+            let html = '';
+            data.recommendations.forEach((rec, index) => {
+                const priorityColors = { high: '#ff4d4f', medium: '#faad14', low: '#52c41a' };
+                html += `
+                    <div style="padding: 16px; background: var(--bg-color); border-radius: 4px; margin-bottom: 12px;">
+                        <div style="margin-bottom: 8px; font-weight: 600;">
+                            <span style="color: ${priorityColors[rec.priority]}">●</span> ${escapeHtml(rec.action)}
+                        </div>
+                        <div style="display: flex; gap: 20px; font-size: 12px; color: var(--text-secondary);">
+                            <span>优先级: ${rec.priority}</span>
+                            <span>工作量: ${rec.estimated_effort}</span>
+                            <span>预期影响: ${rec.expected_impact}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // 工具函数
+        function showMessage(text, type) {
+            const container = document.getElementById('messageContainer');
+            container.textContent = text;
+            container.className = `message ${type}`;
+            setTimeout(() => {
+                container.style.display = 'none';
+            }, 5000);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        window.resetForm = function() {
+            document.getElementById('hospitalForm').reset();
+            document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+            document.querySelectorAll('.form-input.error').forEach(el => el.classList.remove('error'));
+            showMessage('表单已重置', 'success');
+        };
+
+        window.generateNew = function() {
+            currentPreview = null;
+            document.getElementById('form-section').style.display = 'block';
+            document.getElementById('result-section').style.display = 'none';
+        };
+
+        window.exportToHtml = function() {
+            if (!currentPreview) return;
+            alert('导出功能需要后端 API 支持，正在开发中...');
+        };
+
+        // ============================================
+        // 深色/浅色主题切换
+        // ============================================
+
+        window.toggleTheme = function() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('audit-preview-theme', newTheme);
+
+            // 更新主题按钮图标
+            const themeBtn = document.getElementById('themeToggle');
+            if (themeBtn) {
+                themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+            }
+        };
+
+        // 初始化主题
+        (function initTheme() {
+            const savedTheme = localStorage.getItem('audit-preview-theme');
+            const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (systemDark ? 'dark' : 'light');
+            document.body.setAttribute('data-theme', theme);
+
+            const themeBtn = document.getElementById('themeToggle');
+            if (themeBtn) {
+                themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        })();
+
+        // ============================================
+        // 一键导出 PDF 功能
+        // ============================================
+
+        window.exportToPDF = function() {
+            if (!currentPreview) {
+                showMessage('请先生成检查预告', 'error');
+                return;
+            }
+
+            showMessage('正在生成 PDF，请稍候...', 'loading');
+
+            setTimeout(() => {
+                const printWindow = window.open('', '_blank');
+                if (!printWindow) {
+                    showMessage('请允许弹出窗口', 'error');
+                    return;
+                }
+
+                // 构建 PDF 内容
+                const content = `
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <meta charset="utf-8">
+                        <title>飞行检查预告报告 - ${currentPreview.hospital_name}</title>
+                        <style>
+                            body { font-family: "Microsoft YaHei", sans-serif; padding: 40px; }
+                            h1 { color: #1890ff; border-bottom: 2px solid #1890ff; padding-bottom: 10px; }
+                            h2 { color: #333; margin-top: 30px; }
+                            .section { margin-bottom: 20px; }
+                            .pass-rate { font-size: 36px; color: #52c41a; font-weight: bold; }
+                            .info-row { margin: 10px 0; }
+                            .label { color: #666; }
+                            .value { font-weight: bold; }
+                            .risk-item { padding: 12px; background: #fff1f0; margin: 10px 0; border-left: 4px solid #ff4d4f; }
+                            .material-item { padding: 10px; background: #f5f5f5; margin: 8px 0; border-radius: 4px; }
+                            .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 12px; color: #999; text-align: center; }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>飞 IX检查预告报告</h1>
+
+                        <div class="section">
+                            <h2>一、医院概况</h2>
+                            <div class="info-row"><span class="label">医院名称：</span><span class="value">${currentPreview.hospital_name}</span></div>
+                            <div class="info-row"><span class="label">医院等级：</span><span class="value">${currentPreview.hospital_level}</span></div>
+                            <div class="info-row"><span class="label">床位数：</span><span class="value">${currentPreview.bed_count || 'N/A'}张</span></div>
+                            <div class="info-row"><span class="label">员工数：</span><span class="value">${currentPreview.staff_count || 'N/A'}人</span></div>
+                        </div>
+
+                        <div class="section">
+                            <h2>二、通过率预测</h2>
+                            <div class="pass-rate">${currentPreview.pass_probability || 0}%</div>
+                            <div class="info-row"><span class="label">评估：</span><span class="value">${getPassScoreLabel(currentPreview.pass_probability)}</span></div>
+                        </div>
+
+                        <div class="section">
+                            <h2>三、风险预警</h2>
+                            ${currentPreview.risk_alerts?.high_risk_items?.map(item =>
+                                `<div class="risk-item">
+                                    <strong>${item.risk_level === 'high' ? '🔴 高风险' : item.risk_level === 'medium' ? '🟡 中风险' : '⚪ 低风险'}</strong>
+                                    <div>${item.description}</div>
+                                </div>`
+                            ).join('') || '<p>无风险预警</p>'}
+                        </div>
+
+                        <div class="section">
+                            <h2>四、高优先级条款</h2>
+                            ${currentPreview.high_priority_clauses?.map(clause =>
+                                `<div class="risk-item" style="border-left-color: ${getPriorityColor(clause.priority)}">
+                                    <strong>${clause.clause_id} - ${getPriorityLabel(clause.priority)}</strong>
+                                    <div>${clause.clause_title}</div>
+                                    <div style="font-size: 12px; color: #666;">${clause.reason}</div>
+                                </div>`
+                            ).join('') || '<p>无重点条款</p>'}
+                        </div>
+
+                        <div class="section">
+                            <h2>五、改进建议</h2>
+                            ${currentPreview.recommendations?.map(rec =>
+                                `<div class="material-item">
+                                    <strong style="color: ${getPriorityColor(rec.priority)}">● ${getPriorityLabel(rec.priority)}：${rec.action}</strong>
+                                </div>`
+                            ).join('') || '<p>暂无建议</p>'}
+                                </div>
+
+                        <div class="footer">
+                            <p>报告生成时间：${new Date().toLocaleString('zh-CN')}</p>
+                            <p>本报告由飞行检查预告生成器自动生成</p>
+                        </div>
+
+                        <script>
+                            window.onload = function() { window.print(); }
+                            function getPassScoreLabel(score) {
+                                if (score >= 90) return '优秀 - 基本达标';
+                                if (score >= 75) return '良好 - 可以达标';
+                                if (score >= 60) return '一般 - 需要改进';
+                                return '待提高 - 风险较高';
+                            }
+                            function getPriorityLabel(p) {
+                                const labels = { high: '高优先级', medium: '中优先级', low: '低优先级' };
+                                return labels[p] || p;
+                            }
+                            function getPriorityColor(p) {
+                                const colors = { high: '#ff4d4f', medium: '#faad14', low: '#52c41a' };
+                                return colors[p] || '#52c41a';
+                            }
+                        <\/script>
+                    </body>
+                    </html>
+                `;
+
+                printWindow.document.write(content);
+                printWindow.document.close();
+                showMessage('PDF 导出成功！打印窗口已打开', 'success');
+            }, 500);
+        };
+
+        // ============================================
+        // 导出 Word 功能
+        // ============================================
+
+        window.exportToWord = function() {
+            if (!currentPreview) {
+                showMessage('请先生成检查预告', 'error');
+                return;
+            }
+
+            showMessage('正在生成 Word 文档...', 'loading');
+
+            setTimeout(() => {
+                const content = `
+                    <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                    <head>
+                        <meta charset="utf-8">
+                        <style>
+                            body { font-family: "Microsoft YaHei", sans-serif; }
+                            h1 { color: #1890ff; border-bottom: 2px solid #1890ff; padding-bottom: 10px; }
+                            h2 { color: #333; margin-top: 30px; }
+                            .section { margin-bottom: 20px; }
+                            .pass-rate { font-size: 36px; color: #52c41a; font-weight: bold; }
+                            .info-row { margin: 10px 0; }
+                            .label { color: #666; }
+                            .value { font-weight: bold; }
+                            .risk-item { padding: 12px; background: #fff1f0; margin: 10px 0; border-left: 4px solid #ff4d4f; }
+                            .material-item { padding: 10px; background: #f5f5f5; margin: 8px 0; border-radius: 4px; }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>飞行检查预告报告</h1>
+                        <p>生成时间：${new Date().toLocaleString('zh-CN')}</p>
+
+                        <h2>一、医院概况</h2>
+                        <p>医院名称：${currentPreview.hospital_name}</p>
+                        <p>医院等级：${currentPreview.hospital_level}</p>
+                        <p>床位数：${currentPreview.bed_count || 'N/A'}张</p>
+                        <p>员工数：${currentPreview.staff_count || 'N/A'}人</p>
+
+                        <h2>二、通过率预测</h2>
+                        <p style="font-size: 36px; color: #52c41a; font-weight: bold;">${currentPreview.pass_probability || 0}%</p>
+                        <p>评估：${getPassScoreLabel(currentPreview.pass_probability)}</p>
+
+                        <h2>三、风险预警</h2>
+                        ${currentPreview.risk_alerts?.high_risk_items?.map(item =>
+                            `<div class="risk-item">
+                                <strong>${item.risk_level === 'high' ? '🔴 高风险' : item.risk_level === 'medium' ? '🟡 中风险' : '⚪ 低风险'}</strong>
+                                <div>${item.description}</div>
+                            </div>`
+                        ).join('') || '<p>无风险预警</p>'}
+
+                        <h2>四、高优先级条款</h2>
+                        ${currentPreview.high_priority_clauses?.map(clause =>
+                            `<div class="risk-item">
+                                <strong>${clause.clause_id} - ${getPriorityLabel(clause.priority)}</strong>
+                                <div>${clause.clause_title}</div>
+                            </div>`
+                        ).join('') || '<p>无重点条款</p>'}
+
+                        <h2>五、改进建议</h2>
+                        ${currentPreview.recommendations?.map(rec =>
+                            `<div class="material-item">
+                                <strong style="color: ${getPriorityColor(rec.priority)}">${getPriorityLabel(rec.priority)}：${rec.action}</strong>
+                            </div>`
+                        ).join('') || '<p>暂无建议</p>'}
+
+                        <p style="margin-top: 40px; color: #999; font-size: 12px;">本报告由飞行检查预告生成器自动生成</p>
+                    </body>
+                    </html>
+                `;
+
+                const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${currentPreview.hospital_name || '检查预告'}-${new Date().format('yyyyMMdd-HHmmss')}.doc`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showMessage('Word 文档导出成功！', 'success');
+            }, 500);
+        };
+
+        // 辅助函数
+        window.getPassScoreLabel = function(score) {
+            if (!score) return '待提高 - 风险较高';
+            if (score >= 90) return '优秀 - 基本达标';
+            if (score >= 75) return '良好 - 可以达标';
+            if (score >= 60) return '一般 - 需要改进';
+            return '待提高 - 风险较高';
+        };
+
+        window.getPriorityLabel = function(p) {
+            const labels = { high: '高优先级', medium: '中优先级', low: '低优先级' };
+            return labels[p] || p;
+        };
+
+        window.getPriorityColor = function(p) {
+            const colors = { high: '#ff4d4f', medium: '#faad14', low: '#52c41a' };
+            return colors[p] || '#52c41a';
+        };
+
+        // 日期格式化
+        Date.prototype.format = function(fmt) {
+            const o = {
+                'y+': this.getFullYear(),
+                'M+': this.getMonth() + 1,
+                'd+': this.getDate(),
+                'H+': this.getHours(),
+                'm+': this.getMinutes(),
+                's+': this.getSeconds()
+            };
+            for (const k in o) {
+                if (new RegExp('(' + k + ')').test(fmt)) {
+                    const match = o[k];
+                    const len =RegExp.$1.length;
+                    const str = match + '';
+                    return fmt.replace(RegExp.$1, (len === 1) ? str : ('00' + str).substr(str.length));
+                }
+            }
+            return fmt;
+        };
+
+        // ============================================
+        // 打印样式优化
+        // ============================================
+
+        const printStyle = document.createElement('style');
+        printStyle.textContent = `
+            @media print {
+                body {
+                    background: #fff;
+                    color: #000;
+                }
+
+                .no-print {
+                    display: none !important;
+                }
+
+                .print-only {
+                    display: block !important;
+                }
+
+                .print-header {
+                    text-align: center;
+                    margin-bottom: 30px;
+                    border-bottom: 2px solid #333;
+                    padding-bottom: 15px;
+                }
+
+                .print-section {
+                    page-break-inside: avoid;
+                    margin-bottom: 20px;
+                    padding: 15px;
+                    background: #f9f9f9;
+                    border: 1px solid #ddd;
+                }
+
+                .print-section h2 {
+                    color: #333;
+                    border-bottom: 1px solid #ddd;
+                    padding-bottom: 8px;
+                    margin-top: 0;
+                }
+
+                .print-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin: 10px 0;
+                }
+
+                .print-table th,
+                .print-table td {
+                    border: 1px solid #ddd;
+                    padding: 8px;
+                    text-align: left;
+                }
+
+                .print-table th {
+                    background: #f5f5f5;
+                    font-weight: bold;
+                }
+
+                a {
+                    color: #000;
+                    text-decoration: none;
+                }
+
+                a[href]:after {
+                    content: " (" attr(href) ")";
+                    font-size: 12px;
+                }
+            }
+        `;
+        document.head.appendChild(printStyle);
+    </script>
+
+    <!-- 加载状态覆盖层 -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner-circle"></div>
+            <div class="spinner-circle"></div>
+            <div class="spinner-circle"></div>
+        </div>
+        <div class="loading-text">处理中，请稍候...</div>
+    </div>
+</body>
+</html>

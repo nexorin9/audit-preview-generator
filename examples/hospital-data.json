@@ -1,0 +1,491 @@
+{
+  "hospital_id": "HOSP-2026-001",
+  "hospital_name": "示例市第一人民医院",
+  "hospital_level": "三级",
+  "hospital_category": "综合医院",
+  "established_date": "2010-05-18",
+  "address": "示例市朝阳区解放路100号",
+  "bed_count": 1800,
+  "staff_count": 3200,
+  "annual_visits": 1200000,
+  "annual_admissions": 72000,
+  "annual_surgeries": 24000,
+  "year_of_establishment": 2010,
+  "district": "朝阳区",
+  "departments": [
+    {
+      "dept_id": "DEPT001",
+      "dept_name": "心血管内科",
+      "dept_type": "临床",
+      "bed_count": 120,
+      "doctor_count": 25,
+      "nurse_count": 45,
+      "senior_vacancy_rate": 0.12,
+      "doctor_bed_ratio": 0.21,
+      "nurse_bed_ratio": 0.38,
+      "tech_count": 3
+    },
+    {
+      "dept_id": "DEPT002",
+      "dept_name": "呼吸内科",
+      "dept_type": "临床",
+      "bed_count": 100,
+      "doctor_count": 20,
+      "nurse_count": 40,
+      "senior_vacancy_rate": 0.08,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 2
+    },
+    {
+      "dept_id": "DEPT003",
+      "dept_name": "消化内科",
+      "dept_type": "临床",
+      "bed_count": 90,
+      "doctor_count": 18,
+      "nurse_count": 36,
+      "senior_vacancy_rate": 0.15,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 2
+    },
+    {
+      "dept_id": "DEPT004",
+      "dept_name": "神经内科",
+      "dept_type": "临床",
+      "bed_count": 80,
+      "doctor_count": 16,
+      "nurse_count": 32,
+      "senior_vacancy_rate": 0.10,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 1
+    },
+    {
+      "dept_id": "DEPT005",
+      "dept_name": "内分泌科",
+      "dept_type": "临床",
+      "bed_count": 70,
+      "doctor_count": 14,
+      "nurse_count": 28,
+      "senior_vacancy_rate": 0.20,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 1
+    },
+    {
+      "dept_id": "DEPT006",
+      "dept_name": "普外科",
+      "dept_type": "临床",
+      "bed_count": 100,
+      "doctor_count": 22,
+      "nurse_count": 42,
+      "senior_vacancy_rate": 0.09,
+      "doctor_bed_ratio": 0.22,
+      "nurse_bed_ratio": 0.42,
+      "tech_count": 2
+    },
+    {
+      "dept_id": "DEPT007",
+      "dept_name": "骨科",
+      "dept_type": "临床",
+      "bed_count": 95,
+      "doctor_count": 19,
+      "nurse_count": 38,
+      "senior_vacancy_rate": 0.11,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 2
+    },
+    {
+      "dept_id": "DEPT008",
+      "dept_name": "泌尿外科",
+      "dept_type": "临床",
+      "bed_count": 60,
+      "doctor_count": 12,
+      "nurse_count": 24,
+      "senior_vacancy_rate": 0.15,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 1
+    },
+    {
+      "dept_id": "DEPT009",
+      "dept_name": "胸外科",
+      "dept_type": "临床",
+      "bed_count": 55,
+      "doctor_count": 11,
+      "nurse_count": 22,
+      "senior_vacancy_rate": 0.18,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 1
+    },
+    {
+      "dept_id": "DEPT010",
+      "dept_name": "神经外科",
+      "dept_type": "临床",
+      "bed_count": 60,
+      "doctor_count": 12,
+      "nurse_count": 24,
+      "senior_vacancy_rate": 0.12,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 1
+    },
+    {
+      "dept_id": "DEPT011",
+      "dept_name": "小儿内科",
+      "dept_type": "临床",
+      "bed_count": 80,
+      "doctor_count": 16,
+      "nurse_count": 32,
+      "senior_vacancy_rate": 0.08,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 2
+    },
+    {
+      "dept_id": "DEPT012",
+      "dept_name": "小儿外科",
+      "dept_type": "临床",
+      "bed_count": 50,
+      "doctor_count": 10,
+      "nurse_count": 20,
+      "senior_vacancy_rate": 0.20,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 1
+    },
+    {
+      "dept_id": "DEPT013",
+      "dept_name": "眼科",
+      "dept_type": "临床",
+      "bed_count": 40,
+      "doctor_count": 8,
+      "nurse_count": 16,
+      "senior_vacancy_rate": 0.12,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 1
+    },
+    {
+      "dept_id": "DEPT014",
+      "dept_name": "耳鼻喉科",
+      "dept_type": "临床",
+      "bed_count": 35,
+      "doctor_count": 7,
+      "nurse_count": 14,
+      "senior_vacancy_rate": 0.15,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 1
+    },
+    {
+      "dept_id": "DEPT015",
+      "dept_name": "口腔科",
+      "dept_type": "临床",
+      "bed_count": 20,
+      "doctor_count": 6,
+      "nurse_count": 12,
+      "senior_vacancy_rate": 0.10,
+      "doctor_bed_ratio": 0.30,
+      "nurse_bed_ratio": 0.60,
+      "tech_count": 0
+    },
+    {
+      "dept_id": "DEPT016",
+      "dept_name": "皮肤科",
+      "dept_type": "临床",
+      "bed_count": 15,
+      "doctor_count": 5,
+      "nurse_count": 10,
+      "senior_vacancy_rate": 0.20,
+      "doctor_bed_ratio": 0.33,
+      "nurse_bed_ratio": 0.67,
+      "tech_count": 0
+    },
+    {
+      "dept_id": "DEPT017",
+      "dept_name": "中医科",
+      "dept_type": "临床",
+      "bed_count": 50,
+      "doctor_count": 10,
+      "nurse_count": 20,
+      "senior_vacancy_rate": 0.10,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 1
+    },
+    {
+      "dept_id": "DEPT018",
+      "dept_name": "康复医学科",
+      "dept_type": "临床",
+      "bed_count": 70,
+      "doctor_count": 14,
+      "nurse_count": 28,
+      "senior_vacancy_rate": 0.14,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 2
+    },
+    {
+      "dept_id": "DEPT019",
+      "dept_name": "麻醉科",
+      "dept_type": "临床",
+      "bed_count": 0,
+      "doctor_count": 15,
+      "nurse_count": 10,
+      "senior_vacancy_rate": 0.07,
+      "tech_count": 3
+    },
+    {
+      "dept_id": "DEPT020",
+      "dept_name": "手术室",
+      "dept_type": "临床",
+      "bed_count": 0,
+      "doctor_count": 8,
+      "nurse_count": 40,
+      "senior_vacancy_rate": 0.10,
+      "tech_count": 2
+    },
+    {
+      "dept_id": "DEPT021",
+      "dept_name": "重症医学科(ICU)",
+      "dept_type": "临床",
+      "bed_count": 40,
+      "doctor_count": 10,
+      "nurse_count": 40,
+      "senior_vacancy_rate": 0.10,
+      "doctor_bed_ratio": 0.25,
+      "nurse_bed_ratio": 1.00,
+      "tech_count": 1
+    },
+    {
+      "dept_id": "DEPT022",
+      "dept_name": "急诊科",
+      "dept_type": "临床",
+      "bed_count": 30,
+      "doctor_count": 12,
+      "nurse_count": 30,
+      "senior_vacancy_rate": 0.08,
+      "doctor_bed_ratio": 0.40,
+      "nurse_bed_ratio": 1.00,
+      "tech_count": 2
+    },
+    {
+      "dept_id": "DEPT023",
+      "dept_name": "检验科",
+      "dept_type": "医技",
+      "bed_count": 0,
+      "doctor_count": 8,
+      "nurse_count": 0,
+      "senior_vacancy_rate": 0.12,
+      "tech_count": 15
+    },
+    {
+      "dept_id": "DEPT024",
+      "dept_name": "病理科",
+      "dept_type": "医技",
+      "bed_count": 0,
+      "doctor_count": 5,
+      "nurse_count": 0,
+      "senior_vacancy_rate": 0.20,
+      "tech_count": 3
+    },
+    {
+      "dept_id": "DEPT025",
+      "dept_name": "影像科",
+      "dept_type": "医技",
+      "bed_count": 0,
+      "doctor_count": 10,
+      "nurse_count": 0,
+      "senior_vacancy_rate": 0.10,
+      "tech_count": 12
+    },
+    {
+      "dept_id": "DEPT026",
+      "dept_name": "超声科",
+      "dept_type": "医技",
+      "bed_count": 0,
+      "doctor_count": 8,
+      "nurse_count": 0,
+      "senior_vacancy_rate": 0.12,
+      "tech_count": 8
+    },
+    {
+      "dept_id": "DEPT027",
+      "dept_name": "心功能科",
+      "dept_type": "医技",
+      "bed_count": 0,
+      "doctor_count": 6,
+      "nurse_count": 0,
+      "senior_vacancy_rate": 0.15,
+      "tech_count": 6
+    },
+    {
+      "dept_id": "DEPT028",
+      "dept_name": "内镜中心",
+      "dept_type": "医技",
+      "bed_count": 0,
+      "doctor_count": 10,
+      "nurse_count": 15,
+      "senior_vacancy_rate": 0.10,
+      "tech_count": 5
+    },
+    {
+      "dept_id": "DEPT029",
+      "dept_name": "药学部",
+      "dept_type": "医技",
+      "bed_count": 0,
+      "doctor_count": 5,
+      "nurse_count": 0,
+      "senior_vacancy_rate": 0.18,
+      "tech_count": 20
+    },
+    {
+      "dept_id": "DEPT030",
+      "dept_name": "输血科",
+      "dept_type": "医技",
+      "bed_count": 0,
+      "doctor_count": 3,
+      "nurse_count": 0,
+      "senior_vacancy_rate": 0.33,
+      "tech_count": 5
+    },
+    {
+      "dept_id": "DEPT031",
+      "dept_name": "营养科",
+      "dept_type": "医技",
+      "bed_count": 0,
+      "doctor_count": 3,
+      "nurse_count": 5,
+      "senior_vacancy_rate": 0.33,
+      "tech_count": 0
+    },
+    {
+      "dept_id": "DEPT032",
+      "dept_name": "健康体检中心",
+      "dept_type": "医技",
+      "bed_count": 0,
+      "doctor_count": 15,
+      "nurse_count": 20,
+      "senior_vacancy_rate": 0.07,
+      "tech_count": 5
+    },
+    {
+      "dept_id": "DEPT033",
+      "dept_name": "放射治疗科",
+      "dept_type": "医技",
+      "bed_count": 0,
+      "doctor_count": 8,
+      "nurse_count": 12,
+      "senior_vacancy_rate": 0.12,
+      "tech_count": 8
+    },
+    {
+      "dept_id": "DEPT034",
+      "dept_name": "血液内科",
+      "dept_type": "临床",
+      "bed_count": 60,
+      "doctor_count": 12,
+      "nurse_count": 24,
+      "senior_vacancy_rate": 0.17,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 2
+    },
+    {
+      "dept_id": "DEPT035",
+      "dept_name": "风湿免疫科",
+      "dept_type": "临床",
+      "bed_count": 40,
+      "doctor_count": 8,
+      "nurse_count": 16,
+      "senior_vacancy_rate": 0.25,
+      "doctor_bed_ratio": 0.20,
+      "nurse_bed_ratio": 0.40,
+      "tech_count": 1
+    }
+  ],
+  "annual_data": [
+    {
+      "year": 2023,
+      "outpatients": 1050000,
+      "inpatients": 65000,
+      "surgeries": 21000,
+      "average_stay": 9.2,
+      "bed_utilization": 0.82,
+      "drug_ratio": 0.32,
+      "avg_cost": 16500
+    },
+    {
+      "year": 2024,
+      "outpatients": 1130000,
+      "inpatients": 69000,
+      "surgeries": 22500,
+      "average_stay": 8.9,
+      "bed_utilization": 0.84,
+      "drug_ratio": 0.31,
+      "avg_cost": 15800
+    },
+    {
+      "year": 2025,
+      "outpatients": 1200000,
+      "inpatients": 72000,
+      "surgeries": 24000,
+      "average_stay": 8.5,
+      "bed_utilization": 0.85,
+      "drug_ratio": 0.30,
+      "avg_cost": 15000
+    }
+  ],
+  "major_equipment": [
+    {
+      "name": "3.0T磁共振成像系统",
+      "count": 2,
+      "purchase_year": 2022
+    },
+    {
+      "name": "640排螺旋CT",
+      "count": 2,
+      "purchase_year": 2021
+    },
+    {
+      "name": "DSA血管造影机",
+      "count": 3,
+      "purchase_year": 2020
+    },
+    {
+      "name": "直线加速器",
+      "count": 2,
+      "purchase_year": 2019
+    },
+    {
+      "name": "数字减影血管造影系统",
+      "count": 2,
+      "purchase_year": 2018
+    },
+    {
+      "name": "电子胃肠镜系统",
+      "count": 8,
+      "purchase_year": 2023
+    },
+    {
+      "name": "钬激光治疗仪",
+      "count": 4,
+      "purchase_year": 2022
+    },
+    {
+      "name": "超声吸引刀",
+      "count": 6,
+      "purchase_year": 2021
+    }
+  ],
+  "accreditations": {
+    "medical_license": "有效的",
+    "decennial_review": "2022年通过三级医院复评",
+    "teaching_hospital": "省医学院附属医院",
+    "residency_program": "设有12个住院医师规范化培训专业"
+  }
+}

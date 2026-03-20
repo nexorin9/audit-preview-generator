@@ -1,0 +1,694 @@
+{
+  "version": "2022版（节选）",
+  "standard_name": "三级医院评审标准 样本条款",
+  "revision_date": "2022-01-01",
+  "description": "用于演示的评审标准样本数据（仅包含部分章节和条款）",
+  "chapters": [
+    {
+      "chapter_id": "1",
+      "chapter_name": "第一部分：医疗服务与管理能力",
+      "description": "医院基本设置、功能任务、人力资源和管理体系",
+      "sections": [
+        {
+          "section_id": "1.1",
+          "section_name": "一、医院设置与功能任务",
+          "criteria": [
+            {
+              "id": "1.1.1",
+              "title": "医院设置与执业资质",
+              "description": "医院必须取得《医疗机构执业许可证》，按照核准的科目、规模开展诊疗活动。",
+              "points": 5,
+              "tags": ["资质管理", "执业合规"],
+              "category": "资质管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查执业许可证是否在有效期内，科目规模是否核准",
+              "related_previous": []
+            },
+            {
+              "id": "1.1.2",
+              "title": "医院功能与任务",
+              "description": "医院必须完成政府指令性任务，如突发公共事件救治、对口支援等。",
+              "points": 3,
+              "tags": ["政府任务", "社会责任"],
+              "category": "社会责任",
+              "level": "三级医院必须",
+              "review_key_point": "检查政府指令性任务完成记录",
+              "related_previous": ["1.1.1"]
+            },
+            {
+              "id": "1.1.3",
+              "title": "院长资质与职责",
+              "description": "院长必须具有大学专科以上文化程度、具有高级职称，熟悉医疗卫生法律法规。",
+              "points": 2,
+              "tags": ["院长资质", "领导责任"],
+              "category": "行政管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查院长学历、职称证书，了解其管理职责履行情况",
+              "related_previous": ["1.1.1"]
+            },
+            {
+              "id": "1.1.4",
+              "title": "院领导任职资格",
+              "description": "院领导必须接受国家、省级卫生健康行政部门组织的医院管理专业培训并考核合格。",
+              "points": 2,
+              "tags": ["管理资质", "培训考核"],
+              "category": "行政管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查院领导培训合格证书",
+              "related_previous": ["1.1.3"]
+            }
+          ]
+        },
+        {
+          "section_id": "1.2",
+          "section_name": "二、人力资源配置",
+          "criteria": [
+            {
+              "id": "1.2.1",
+              "title": "临床科室人员配置",
+              "description": "三级医院各临床科室医师人数与床位比必须达到1：0.8以上，高级职称人员比例≥30%。",
+              "points": 4,
+              "tags": ["人员配置", "职称结构"],
+              "category": "人力资源",
+              "level": "三级医院必须",
+              "review_key_point": "检查各科室人员编制表、职称证书",
+              "related_previous": []
+            },
+            {
+              "id": "1.2.2",
+              "title": "护理人员配置",
+              "description": "病房护医比必须达到1：0.6以上，床护比必须达到1：0.4以上，护理骨干比例≥20%。",
+              "points": 4,
+              "tags": ["护理人员", "人员配置"],
+              "category": "人力资源",
+              "level": "三级医院必须",
+              "review_key_point": "检查护理人员编制、排班表、工作量记录",
+              "related_previous": ["1.2.1"]
+            },
+            {
+              "id": "1.2.3",
+              "title": "医技人员配置",
+              "description": "影像、检验、病理、药学等科室人员配置必须满足工作需求，中级以上职称人员比例≥50%。",
+              "points": 3,
+              "tags": ["医技人员", "人员配置"],
+              "category": "人力资源",
+              "level": "三级医院必须",
+              "review_key_point": "检查医技科室人员名单、职称证书",
+              "related_previous": ["1.2.1", "1.2.2"]
+            },
+            {
+              "id": "1.2.4",
+              "title": "重点科室人员要求",
+              "description": "ICU、CCU、急诊科、手术室等重点科室人员必须经过专项培训并考核合格。",
+              "points": 3,
+              "tags": ["重点科室", "专项培训"],
+              "category": "人力资源",
+              "level": "三级医院必须",
+              "review_key_point": "检查重点科室人员培训合格证书",
+              "related_previous": ["1.2.1"]
+            },
+            {
+              "id": "1.2.5",
+              "title": "行政管理人员配置",
+              "description": "行政管理人员总数不超过职工总数的10%。",
+              "points": 2,
+              "tags": ["人员配置", "编制管理"],
+              "category": "人力资源",
+              "level": "三级医院必须",
+              "review_key_point": "检查行政管理人员编制和总数占比",
+              "related_previous": []
+            }
+          ]
+        },
+        {
+          "section_id": "1.3",
+          "section_name": "三、 assertThat 设施设备",
+          "criteria": [
+            {
+              "id": "1.3.1",
+              "title": "基本设备配置",
+              "description": "医院必须按照《医疗机构基本标准》配备基本医疗设备。",
+              "points": 3,
+              "tags": ["设备配置", "基本标准"],
+              "category": "设备管理",
+              "level": "三级医院必须",
+              "review_key_point": "对照标准检查设备配置清单",
+              "related_previous": []
+            },
+            {
+              "id": "1.3.2",
+              "title": "大型设备管理",
+              "description": "大型医用设备必须取得配置许可证，操作人员必须持证上岗。",
+              "points": 4,
+              "tags": ["大型设备", "资质管理"],
+              "category": "设备管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查大型设备配置许可证和操作人员资格证",
+              "related_previous": ["1.3.1"]
+            },
+            {
+              "id": "1.3.3",
+              "title": "设备维护与质控",
+              "description": "医疗设备必须定期维护、校准和质控，保持良好运行状态。",
+              "points": 3,
+              "tags": ["设备维护", "质量控制"],
+              "category": "设备管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查设备维护、校准、质控记录",
+              "related_previous": ["1.3.2"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "2",
+      "chapter_name": "第二部分：医疗质量与安全",
+      "description": "医疗质量管理、核心制度、病历文书、技术管理",
+      "sections": [
+        {
+          "section_id": "2.1",
+          "section_name": "一、质量管理体系",
+          "criteria": [
+            {
+              "id": "2.1.1",
+              "title": "质量管理组织",
+              "description": "医院必须建立院、科两级质量管理组织，明确职责和工作制度。",
+              "points": 4,
+              "tags": ["组织建设", "制度建设"],
+              "category": "质量管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查质量管理组织文件和职责分工",
+              "related_previous": []
+            },
+            {
+              "id": "2.1.2",
+              "title": "质量管理制度",
+              "description": "医院必须建立覆盖医疗全过程的质量管理制度。",
+              "points": 4,
+              "tags": ["制度建设", "全过程管理"],
+              "category": "质量管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查质量管理制度文件",
+              "related_previous": ["2.1.1"]
+            },
+            {
+              "id": "2.1.3",
+              "title": "质量监测指标",
+              "description": "医院必须建立医疗质量监测指标体系，定期开展质量分析。",
+              "points": 3,
+              "tags": ["监测指标", "质量分析"],
+              "category": "质量管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查质量监测指标和分析报告",
+              "related_previous": ["2.1.2"]
+            }
+          ]
+        },
+        {
+          "section_id": "2.2",
+          "section_name": "二、医疗质量安全核心制度",
+          "criteria": [
+            {
+              "id": "2.2.1",
+              "title": "首诊负责制",
+              "description": "医院必须建立首诊负责制度，明确首诊医师职责。",
+              "points": 2,
+              "tags": ["核心制度", "首诊负责"],
+              "category": "核心制度",
+              "level": "三级医院必须",
+              "review_key_point": "检查首诊负责制度文件和执行记录",
+              "related_previous": []
+            },
+            {
+              "id": "2.2.2",
+              "title": "三级查房制度",
+              "description": "医院必须建立三级查房制度，明确各级医师查房频次和要求。",
+              "points": 3,
+              "tags": ["核心制度", "查房制度"],
+              "category": "核心制度",
+              "level": "三级医院必须",
+              "review_key_point": "检查三级查房制度和查房记录",
+              "related_previous": ["2.2.1"]
+            },
+            {
+              "id": "2.2.3",
+              "title": "手术安全核查制度",
+              "description": "医院必须建立手术安全核查制度，规范核查流程。",
+              "points": 3,
+              "tags": ["核心制度", "手术安全"],
+              "category": "核心制度",
+              "level": "三级医院必须",
+              "review_key_point": "检查手术安全核查制度和核查记录",
+              "related_previous": ["2.2.2"]
+            },
+            {
+              "id": "2.2.4",
+              "title": "危急值报告制度",
+              "description": "医院必须建立危急值报告制度，规范报告流程和记录。",
+              "points": 3,
+              "tags": ["核心制度", "危急值"],
+              "category": "核心制度",
+              "level": "三级医院必须",
+              "review_key_point": "检查危急值报告制度和报告记录",
+              "related_previous": ["2.2.3"]
+            },
+            {
+              "id": "2.2.5",
+              "title": "医疗技术临床应用管理",
+              "description": "医院必须建立医疗技术临床应用管理制度，规范技术准入和管理。",
+              "points": 4,
+              "tags": ["核心制度", "技术管理"],
+              "category": "核心制度",
+              "level": "三级医院必须",
+              "review_key_point": "检查医疗技术管理制度和准入记录",
+              "related_previous": []
+            }
+          ]
+        },
+        {
+          "section_id": "2.3",
+          "section_name": "三、病历质量管理",
+          "criteria": [
+            {
+              "id": "2.3.1",
+              "title": "病历书写规范",
+              "description": "医务人员必须按照《病历书写基本规范》书写病历。",
+              "points": 3,
+              "tags": ["病历管理", "书写规范"],
+              "category": "病历管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查病历书写规范培训和执行情况",
+              "related_previous": []
+            },
+            {
+              "id": "2.3.2",
+              "title": "病历质量检查",
+              "description": "医院必须定期开展病历质量检查和评估。",
+              "points": 3,
+              "tags": ["病历管理", "质量检查"],
+              "category": "病历管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查病历质量检查记录和评估报告",
+              "related_previous": ["2.3.1"]
+            },
+            {
+              "id": "2.3.3",
+              "title": "电子病历管理",
+              "description": "电子病历必须符合相关管理规定，保证真实、完整、准确、及时。",
+              "points": 3,
+              "tags": ["电子病历", "质量管理"],
+              "category": "病历管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查电子病历系统功能和管理记录",
+              "related_previous": ["2.3.2"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "3",
+      "chapter_name": "第三部分：护理管理与质量安全",
+      "description": "护理管理体系、护理质量、护理安全",
+      "sections": [
+        {
+          "section_id": "3.1",
+          "section_name": "一、护理管理体系",
+          "criteria": [
+            {
+              "id": "3.1.1",
+              "title": "护理管理组织",
+              "description": "医院必须建立护理管理体系，实行护理部主任-科护士长-护士长三级管理。",
+              "points": 3,
+              "tags": ["护理管理", "组织建设"],
+              "category": "护理管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查护理管理组织文件和职责分工",
+              "related_previous": []
+            },
+            {
+              "id": "3.1.2",
+              "title": "护理管理制度",
+              "description": "医院必须建立完善的护理管理制度和护理技术操作规程。",
+              "points": 3,
+              "tags": ["护理制度", "技术规范"],
+              "category": "护理管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查护理管理制度和技术操作规程",
+              "related_previous": ["3.1.1"]
+            },
+            {
+              "id": "3.1.3",
+              "title": "护理质量监测",
+              "description": "医院必须建立护理质量监测指标体系，定期开展质量分析。",
+              "points": 2,
+              "tags": ["护理质量", "监测分析"],
+              "category": "护理管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查护理质量监测指标和分析报告",
+              "related_previous": ["3.1.2"]
+            }
+          ]
+        },
+        {
+          "section_id": "3.2",
+          "section_name": "二、护理质量管理",
+          "criteria": [
+            {
+              "id": "3.2.1",
+              "title": "护理核心制度执行",
+              "description": "医院必须严格落实护理核心制度，包括查对制度、交接班制度等。",
+              "points": 4,
+              "tags": ["护理制度", "核心制度"],
+              "category": "护理质量",
+              "level": "三级医院必须",
+              "review_key_point": "检查护理核心制度执行记录",
+              "related_previous": []
+            },
+            {
+              "id": "3.2.2",
+              "title": "护理文书书写",
+              "description": "护理文书必须按照规定书写，做到真实、准确、及时、完整。",
+              "points": 3,
+              "tags": ["护理文书", "书写规范"],
+              "category": "护理质量",
+              "level": "三级医院必须",
+              "review_key_point": "检查护理文书书写质量和抽查记录",
+              "related_previous": ["3.2.1"]
+            },
+            {
+              "id": "3.2.3",
+              "title": "护理信息安全",
+              "description": "医院必须加强护理信息安全管理，保护患者隐私。",
+              "points": 2,
+              "tags": ["信息安全", "患者隐私"],
+              "category": "护理质量",
+              "level": "三级医院必须",
+              "review_key_point": "检查护理信息安全管理措施",
+              "related_previous": ["3.2.2"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "4",
+      "chapter_name": "第四部分：医技科室管理",
+      "description": "检验、影像、病理、药学等医技科室质量管理",
+      "sections": [
+        {
+          "section_id": "4.1",
+          "section_name": "一、检验科质量管理",
+          "criteria": [
+            {
+              "id": "4.1.1",
+              "title": "检验科质量管理体系建设",
+              "description": "检验科必须建立符合ISO 15189标准的质量管理体系。",
+              "points": 3,
+              "tags": ["质量管理", "体系认证"],
+              "category": "检验管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查质量管理体系文件和认证证书",
+              "related_previous": []
+            },
+            {
+              "id": "4.1.2",
+              "title": "人员资质与培训",
+              "description": "检验人员必须具有相应资质，定期接受岗位培训和考核。",
+              "points": 3,
+              "tags": ["人员资质", "培训考核"],
+              "category": "检验管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查检验人员资质证书和培训考核记录",
+              "related_previous": ["4.1.1"]
+            },
+            {
+              "id": "4.1.3",
+              "title": "设备管理与校准",
+              "description": "检验设备必须定期校准、维护，保证检测质量。",
+              "points": 3,
+              "tags": ["设备管理", "校准维护"],
+              "category": "检验管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查设备校准、维护记录",
+              "related_previous": ["4.1.2"]
+            },
+            {
+              "id": "4.1.4",
+              "title": "室间质量评价",
+              "description": "检验科必须参加室间质量评价活动，成绩合格。",
+              "points": 3,
+              "tags": ["质量评价", "能力验证"],
+              "category": "检验管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查室间质量评价证书和成绩",
+              "related_previous": ["4.1.3"]
+            }
+          ]
+        },
+        {
+          "section_id": "4.2",
+          "section_name": "二、影像科质量管理",
+          "criteria": [
+            {
+              "id": "4.2.1",
+              "title": "影像诊断质量管理",
+              "description": "影像科必须建立影像诊断质量管理制度，定期开展质量评估。",
+              "points": 3,
+              "tags": ["诊断质量", "质量管理"],
+              "category": "影像管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查影像诊断质量管理制度和评估记录",
+              "related_previous": []
+            },
+            {
+              "id": "4.2.2",
+              "title": "人员资质与培训",
+              "description": "影像诊断医师必须具有相应执业资质和培训经历。",
+              "points": 3,
+              "tags": ["人员资质", "培训考核"],
+              "category": "影像管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查影像医师资质证书和培训记录",
+              "related_previous": ["4.2.1"]
+            },
+            {
+              "id": "4.2.3",
+              "title": "设备管理",
+              "description": "影像设备必须定期检测、维护，保证图像质量和患者安全。",
+              "points": 3,
+              "tags": ["设备管理", "安全检测"],
+              "category": "影像管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查设备检测、维护记录",
+              "related_previous": ["4.2.2"]
+            }
+          ]
+        },
+        {
+          "section_id": "4.3",
+          "section_name": "三、病理科质量管理",
+          "criteria": [
+            {
+              "id": "4.3.1",
+              "title": "病理科质量管理",
+              "description": "病理科必须建立质量管理体系，规范病理诊断流程。",
+              "points": 3,
+              "tags": ["质量管理", "流程规范"],
+              "category": "病理管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查病理科质量管理体系文件",
+              "related_previous": []
+            },
+            {
+              "id": "4.3.2",
+              "title": "人员资质",
+              "description": "病理医师必须具有相应执业资质和培训经历。",
+              "points": 3,
+              "tags": ["人员资质", "专业培训"],
+              "category": "病理管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查病理医师资质证书",
+              "related_previous": ["4.3.1"]
+            },
+            {
+              "id": "4.3.3",
+              "title": "标本管理",
+              "description": "病理标本必须规范接收、处理、诊断和留存。",
+              "points": 3,
+              "tags": ["标本管理", "流程规范"],
+              "category": "病理管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查标本接收、处理、诊断记录",
+              "related_previous": ["4.3.2"]
+            }
+          ]
+        },
+        {
+          "section_id": "4.4",
+          "section_name": "四、药学部质量管理",
+          "criteria": [
+            {
+              "id": "4.4.1",
+              "title": "药品质量管理",
+              "description": "药学部必须建立药品质量管理体系，保证药品质量。",
+              "points": 3,
+              "tags": ["药品质量", "质量体系"],
+              "category": "药事管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查药品质量管理体系文件",
+              "related_previous": []
+            },
+            {
+              "id": "4.4.2",
+              "title": "处方审核与调配",
+              "description": "药师必须认真审核处方，规范调配药品。",
+              "points": 3,
+              "tags": ["处方管理", "审核调配"],
+              "category": "药事管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查处方审核和调配记录",
+              "related_previous": ["4.4.1"]
+            },
+            {
+              "id": "4.4.3",
+              "title": "抗菌药物临床应用管理",
+              "description": "医院必须落实抗菌药物临床应用管理制度。",
+              "points": 4,
+              "tags": ["抗菌药物", "临床管理"],
+              "category": "药事管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查抗菌药物管理措施和监测数据",
+              "related_previous": ["4.4.2"]
+            },
+            {
+              "id": "4.4.4",
+              "title": "麻醉精nei药品管理",
+              "description": "麻醉、精神药品必须按照《特殊药品管理办法》管理。",
+              "points": 4,
+              "tags": ["特殊药品", "安全管理"],
+              "category": "药事管理",
+              "level": "三级医院必须",
+              "review_key_point": "检查麻醉精nei药品管理记录",
+              "related_previous": ["4.4.3"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "5",
+      "chapter_name": "第五部分：党的建设",
+      "description": "医院党建工作、意识形态、行风建设、反腐倡廉",
+      "sections": [
+        {
+          "section_id": "5.1",
+          "section_name": "一、党的组织建设",
+          "criteria": [
+            {
+              "id": "5.1.1",
+              "title": "党组织设置",
+              "description": "医院必须按要求设立党的组织，实现党的组织和工作全覆盖。",
+              "points": 3,
+              "tags": ["组织建设", "全覆盖"],
+              "category": "党的建设",
+              "level": "三级医院必须",
+              "review_key_point": "检查党组织设置文件和覆盖情况",
+              "related_previous": []
+            },
+            {
+              "id": "5.1.2",
+              "title": "党建工作责任制",
+              "description": "医院必须建立党建工作责任制，明确责任体系。",
+              "points": 3,
+              "tags": ["责任制", "责任体系"],
+              "category": "党的建设",
+              "level": "三级医院必须",
+              "review_key_point": "检查党建工作责任制文件",
+              "related_previous": ["5.1.1"]
+            },
+            {
+              "id": "5.1.3",
+              "title": "党员教育管理",
+              "description": "医院必须加强党员教育管理，严格组织生活。",
+              "points": 2,
+              "tags": ["党员管理", "组织生活"],
+              "category": "党的建设",
+              "level": "三级医院必须",
+              "review_key_point": "检查党员教育管理记录",
+              "related_previous": ["5.1.2"]
+            }
+          ]
+        },
+        {
+          "section_id": "5.2",
+          "section_name": "二、行风建设",
+          "criteria": [
+            {
+              "id": "5.2.1",
+              "title": "行风建设制度",
+              "description": "医院必须建立行风建设制度，明确工作要求。",
+              "points": 2,
+              "tags": ["行风建设", "制度建设"],
+              "category": "行风建设",
+              "level": "三级医院必须",
+              "review_key_point": "检查行风建设制度文件",
+              "related_previous": []
+            },
+            {
+              "id": "5.2.2",
+              "title": "九项准则落实",
+              "description": "医院必须严格落实医疗机构工作人员廉洁从业九项准则。",
+              "points": 3,
+              "tags": ["九项准则", "廉洁从业"],
+              "category": "行风建设",
+              "level": "三级医院必须",
+              "review_key_point": "检查九项准则学习和落实记录",
+              "related_previous": ["5.2.1"]
+            },
+            {
+              "id": "5.2.3",
+              "title": "行风建设考核",
+              "description": "医院必须将行风建设纳入绩效考核体系。",
+              "points": 2,
+              "tags": ["行风考核", "绩效管理"],
+              "category": "行风建设",
+              "level": "三级医院必须",
+              "review_key_point": "检查行风建设考核记录",
+              "related_previous": ["5.2.2"]
+            }
+          ]
+        },
+        {
+          "section_id": "5.3",
+          "section_name": "三、反腐倡廉",
+          "criteria": [
+            {
+              "id": "5.3.1",
+              "title": "廉政风险防控",
+              "description": "医院必须开展廉政风险点排查，制定防控措施。",
+              "points": 2,
+              "tags": ["廉政风险", "防控措施"],
+              "category": "反腐倡廉",
+              "level": "三级医院必须",
+              "review_key_point": "检查廉政风险点排查和防控措施",
+              "related_previous": []
+            },
+            {
+              "id": "5.3.2",
+              "title": "反腐倡廉教育",
+              "description": "医院必须开展经常性反腐倡廉教育。",
+              "points": 2,
+              "tags": ["反腐倡廉", "教育活动"],
+              "category": "反腐倡廉",
+              "level": "三级医院必须",
+              "review_key_point": "检查反腐倡廉教育记录",
+              "related_previous": ["5.3.1"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

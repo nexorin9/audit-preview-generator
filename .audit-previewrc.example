@@ -1,0 +1,8 @@
+{
+  "standardPath": "./data/standard-三级医院.json",
+  "materialsPath": "./data/material-template.json",
+  "problemsPath": "./data/problem-history.json",
+  "outputPath": "./output",
+  "hospitalLevel": "三级",
+  "autoSelectStandard": true
+}

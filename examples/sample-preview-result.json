@@ -1,0 +1,321 @@
+{
+  "header": {
+    "report_id": "PREV-示例市第一人民医院-1742467200000",
+    "generated_at": "2025-03-20T12:00:00.000Z",
+    "hospital_name": "示例市第一人民医院",
+    "hospital_level": "三级",
+    "standard_version": "2022版",
+    "preview_type": "三级医院评审预告",
+    "preview_date": "2025-03-20"
+  },
+  "hospital_overview": {
+    "basic_info": {
+      "name": "示例市第一人民医院",
+      "level": "三级",
+      "category": "综合医院",
+      "beds": 1800,
+      "staff": 3200,
+      "address": "示例市朝阳区解放路100号"
+    },
+    "department_summary": {
+      "total_departments": 35,
+      "departments_by_type": {
+        "临床": 20,
+        "医技": 12,
+        "辅助": 3
+      }
+    },
+    "recent_performance": {
+      "year": 2025,
+      "outpatients": 1200000,
+      "inpatients": 72000,
+      "surgeries": 24000,
+      "avg_stay": 8.5,
+      "bed_utilization": 0.85,
+      "drug_ratio": 0.30,
+      "avg_cost": 15000
+    }
+  },
+  "review_focus": {
+    "high_priority_clauses": [
+      {
+        "clause_id": "1.1.1",
+        "clause_title": "医院设置与执业资质",
+        "priority": "high",
+        "reason": "高分值条款（5分）；涉及敏感领域：资质管理；强制性要求"
+      },
+      {
+        "clause_id": "1.2.1",
+        "clause_title": "临床科室人员配置",
+        "priority": "high",
+        "reason": "涉及敏感领域：人员配置；强制性要求；评分点高（4分）"
+      },
+      {
+        "clause_id": "1.2.2",
+        "clause_title": "护理人员配置",
+        "priority": "high",
+        "reason": "涉及敏感领域：护理人员，人员配置；强制性要求；评分点高（4分）"
+      },
+      {
+        "clause_id": "1.2.3",
+        "clause_title": "医技人员配置",
+        "priority": "medium",
+        "reason": "涉及敏感领域：医技人员，人员配置；强制性要求"
+      },
+      {
+        "clause_id": "2.2.5",
+        "clause_title": "医疗技术临床应用管理",
+        "priority": "high",
+        "reason": "高分值条款（4分）；核心制度；涉及医疗安全"
+      },
+      {
+        "clause_id": "4.4.3",
+        "clause_title": "抗菌药物临床应用管理",
+        "priority": "high",
+        "reason": "高分值条款（4分）；敏感领域：药事管理；强制性要求"
+      },
+      {
+        "clause_id": "4.4.4",
+        "clause_title": "麻醉精nei药品管理",
+        "priority": "high",
+        "reason": "高分值条款（4分）；敏感领域：特殊药品管理；强制性要求"
+      }
+    ],
+    "material_requirements": [
+      {
+        "material_name": "医院工作报告",
+        "status": "pending",
+        "required_by_clauses": ["1.1.1", "1.1.2", "1.1.3"],
+        "missing_items": ["医院规模数据不完整", "功能任务说明不清晰"]
+      },
+      {
+        "material_name": "医疗机构执业许可证",
+        "status": "pending",
+        "required_by_clauses": ["1.1.1"],
+        "missing_items": ["许可证过期或年检未通过", "缺少副本扫描件"]
+      },
+      {
+        "material_name": "医院管理制度汇编",
+        "status": "pending",
+        "required_by_clauses": ["2.2.1", "2.2.2", "2.2.3", "2.2.4", "2.2.5"],
+        "missing_items": ["制度陈旧未更新", "缺少核心制度"]
+      },
+      {
+        "material_name": "十八项医疗质量安全核心制度文件",
+        "status": "pending",
+        "required_by_clauses": ["2.2.1", "2.2.2"],
+        "missing_items": ["制度未全员培训", "执行记录缺失"]
+      },
+      {
+        "material_name": "抗菌药物临床应用管理制度",
+        "status": "pending",
+        "required_by_clauses": ["4.4.3"],
+        "missing_items": ["制度不健全", "执行不到位"]
+      },
+      {
+        "material_name": "麻醉精nei药品管理规定",
+        "status": "pending",
+        "required_by_clauses": ["4.4.4"],
+        "missing_items": ["制度不健全", "管理不到位"]
+      }
+    ],
+    "risk_alerts": {
+      "risk_level": "medium",
+      "risk_count": 5,
+      "high_risk_items": [
+        {
+          "description": "人员资质问题：部分科室高级职称人员比例未达到30%要求",
+          "affected_clauses": ["1.2.1"],
+          "suggestions": ["加快高级职称人员引进", "制定人员培养计划", "准备人员结构说明"]
+        },
+        {
+          "description": "抗菌药物使用强度：2025年药物比例为30%，接近控制上限",
+          "affected_clauses": ["4.4.3"],
+          "suggestions": ["加强抗菌药物使用监测", "开展抗菌药物处方点评", "优化用药结构"]
+        }
+      ]
+    }
+  },
+  "self_check_lists": [
+    {
+      "category": "资质管理",
+      "checklist": [
+        {
+          "item_id": "资质管理-1",
+          "item_content": "1.1.1 医院设置与执业资质",
+          "status": "未检查",
+          "notes": "检查执业许可证是否在有效期内，科目规模是否核准"
+        },
+        {
+          "item_id": "资质管理-2",
+          "item_content": "1.1.2 医院功能与任务",
+          "status": "未检查",
+          "notes": "检查政府指令性任务完成记录"
+        }
+      ]
+    },
+    {
+      "category": "人力资源",
+      "checklist": [
+        {
+          "item_id": "人力资源-1",
+          "item_content": "1.2.1 临床科室人员配置",
+          "status": "未检查",
+          "notes": "检查各科室人员编制表、职称证书"
+        },
+        {
+          "item_id": "人力资源-2",
+          "item_content": "1.2.2 护理人员配置",
+          "status": "未检查",
+          "notes": "检查护理人员编制、排班表、工作量记录"
+        },
+        {
+          "item_id": "人力资源-3",
+          "item_content": "1.2.3 医技人员配置",
+          "status": "未检查",
+          "notes": "检查医技科室人员名单、职称证书"
+        }
+      ]
+    },
+    {
+      "category": "核心制度",
+      "checklist": [
+        {
+          "item_id": "核心制度-1",
+          "item_content": "2.2.1 首诊负责制",
+          "status": "未检查",
+          "notes": "检查首诊负责制度文件和执行记录"
+        },
+        {
+          "item_id": "核心制度-2",
+          "item_content": "2.2.2 三级查房制度",
+          "status": "未检查",
+          "notes": "检查三级查房制度和查房记录"
+        },
+        {
+          "item_id": "核心制度-3",
+          "item_content": "2.2.3 手术安全核查制度",
+          "status": "未检查",
+          "notes": "检查手术安全核查制度和核查记录"
+        },
+        {
+          "item_id": "核心制度-4",
+          "item_content": "2.2.4 危急值报告制度",
+          "status": "未检查",
+          "notes": "检查危急值报告制度和报告记录"
+        },
+        {
+          "item_id": "核心制度-5",
+          "item_content": "2.2.5 医疗技术临床应用管理",
+          "status": "未检查",
+          "notes": "检查医疗技术管理制度和准入记录"
+        }
+      ]
+    }
+  ],
+  "prediction": {
+    "pass_probability": 78,
+    "confidence_interval": {
+      "min": 73,
+      "max": 83
+    },
+    "assessment": {
+      "material_completeness": 12,
+      "history_impact": 5,
+      "anomaly_impact": 0,
+      "total_score": 83,
+      "evaluation": "通过可能性较大"
+    }
+  },
+  "recommendations": [
+    {
+      "priority": "high",
+      "action": "重点准备评审核心制度文件（十八项核心制度）",
+      "estimated_effort": "中等",
+      "expected_impact": "显著降低核心制度相关风险"
+    },
+    {
+      "priority": "high",
+      "action": "加快高级职称人员引进，确保1.2.1条款达标",
+      "estimated_effort": "较大",
+      "expected_impact": "提高人力资源配置评分"
+    },
+    {
+      "priority": "medium",
+      "action": "加强抗菌药物临床应用管理，控制药物比例",
+      "estimated_effort": "中等",
+      "expected_impact": "降低药事管理风险"
+    },
+    {
+      "priority": "medium",
+      "action": "准备护理人员专项材料（护理记录、培训记录）",
+      "estimated_effort": "较小",
+      "expected_impact": "提高护理条款得分"
+    },
+    {
+      "priority": "low",
+      "action": "整理近三年工作总结和发展规划",
+      "estimated_effort": "较小",
+      "expected_impact": "完善医院工作报告"
+    }
+  ],
+  "appendices": {
+    "clause_mapping": [
+      {
+        "clause_id": "1.1.1",
+        "clause_title": "医院设置与执业资质",
+        "related_materials": ["医院工作报告", "医疗机构执业许可证"],
+        "possible_problems": ["许可证过期", "诊疗科目登记不全"]
+      },
+      {
+        "clause_id": "1.2.1",
+        "clause_title": "临床科室人员配置",
+        "related_materials": ["人员结构统计表", "人员执业资格证书"],
+        "possible_problems": ["人员数据不完整", "职称学历对应关系不清"]
+      },
+      {
+        "clause_id": "2.2.1",
+        "clause_title": "首诊负责制",
+        "related_materials": ["医院管理制度汇编", "十八项医疗质量安全核心制度文件"],
+        "possible_problems": ["制度未全员培训", "执行记录缺失"]
+      }
+    ],
+    "problem_index": [
+      {
+        "problem_type": "材料缺失类",
+        "count": 5,
+        "affected_clauses": ["1.1.1", "1.1.2", "2.1.2"]
+      },
+      {
+        "problem_type": "制度不全类",
+        "count": 3,
+        "affected_clauses": ["2.2.1", "2.2.2", "2.2.3"]
+      }
+    ]
+  },
+  "summary": {
+    "total_clauses": 120,
+    "high_priority_count": 5,
+    "medium_priority_count": 1,
+    "low_priority_count": 14,
+    "material_requirements_count": 6,
+    "total_recommendations": 5,
+    "key_strengths": [
+      "医院规模和服务能力较强（床位1800张，年门急诊120万人次）",
+      "近三年各项指标持续改善（平均住院日下降、药占比下降）",
+      "设备配置较完善（拥有3.0T MRI、640排CT等大型设备）"
+    ],
+    "key_weaknesses": [
+      "部分科室高级职称比例未达标",
+      "抗菌药物使用强度接近控制上限",
+      "材料准备工作量大，需要提前规划"
+    ],
+    "review_notices": [
+      "评审重点将关注核心制度落实情况",
+      "人员资质问题高度重视",
+      "材料准备要留足时间，避免临时突击"
+    ]
+  },
+  "generated_by": "飞行检查预告生成器 v1.0",
+  "disclaimer": "本报告为模拟生成的检查预告，仅供参考。实际评审标准以国家卫健委最新文件为准。"
+}
